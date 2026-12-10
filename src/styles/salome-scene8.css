@@ -1,0 +1,17 @@
+/* Scene 8 only — Salome’s approved, continuous friendship timeline. */
+.salome-timeline .salome-timeline-subtitle{font:italic 16px/1.4 var(--keepsake-serif);color:#226b70;margin-top:-13px}
+.salome-timeline .friendship-thread{--year-width:clamp(36px,9vw,65px)}
+.salome-timeline .friendship-thread li{gap:clamp(12px,3vw,23px);margin-bottom:clamp(24px,5vw,42px)}
+.salome-timeline .friendship-thread li:last-child{margin-bottom:0}
+.salome-timeline .milestone-year{color:#927031;font-style:normal;font-variant-numeric:tabular-nums}
+.salome-timeline .milestone-card h2{color:#226b70;margin-bottom:13px}
+.salome-timeline .milestone-card p{font-style:italic;color:#51433b;margin-top:13px;overflow-wrap:break-word}
+.salome-timeline .salome-timeline-photo{display:block;max-width:100%;padding:4px;border-color:#d7c7aa;border-radius:2px;text-align:left}
+.salome-timeline .salome-timeline-photo img{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:auto;object-fit:contain}
+.salome-timeline .timeline-outro{white-space:pre-wrap;max-width:620px}
+@media(prefers-reduced-motion:no-preference){
+  .salome-timeline .timeline-observing li:not(.milestone-revealed):not(:focus-within) .milestone-card{opacity:0}
+  .salome-timeline .milestone-revealed .milestone-card{animation:salome-timeline-reveal .65s var(--ease) both}
+  @keyframes salome-timeline-reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){.salome-timeline .friendship-thread:after{height:calc(100% - 20px)}.salome-timeline .milestone-card{opacity:1;animation:none;transform:none}}

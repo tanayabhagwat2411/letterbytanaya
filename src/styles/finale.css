@@ -1,0 +1,53 @@
+/* Scene 7: notes slide out of actual envelope pockets. Only one may be open. */
+.love-envelope-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:24px 16px;width:100%;padding:12px 0 5px}
+.love-envelope{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;background:none;border:0;padding:0;color:var(--keepsake-teal);font:italic clamp(13px,2.4vw,17px)/1.35 var(--keepsake-serif);text-align:center;min-width:0;-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere}
+.love-envelope-body{display:block;position:relative;width:100%;aspect-ratio:260/148;perspective:650px;filter:drop-shadow(0 4px 4px #67563d22)}
+.love-envelope-back{position:absolute;inset:0;background:#a9cbc9;border:1px solid #82a9a6;border-radius:4px}
+.love-envelope-front{position:absolute;inset:0;width:100%;height:100%;z-index:2;border-radius:4px}
+.love-envelope-flap{position:absolute;left:0;right:0;top:0;height:65%;background:linear-gradient(160deg,#e8f2e9,#a5c8c5);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transform:rotateX(0);transition:transform .26s .32s ease,z-index 0s .32s;z-index:4;backface-visibility:visible;filter:drop-shadow(0 1px 1px #679391)}
+.love-envelope.is-open .love-envelope-flap{transform:rotateX(180deg);transition:transform .26s ease,z-index 0s .13s;z-index:0}
+.love-envelope-seal{position:absolute;top:54%;left:50%;transform:translate(-50%,-50%);width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 25%,#f4c8ba,#b87476);border:1px solid #a96769;color:#fff7e6;font:20px Georgia,serif;z-index:5;box-shadow:0 2px 3px #70544039;transition:opacity .18s .35s}
+.love-envelope.is-open .love-envelope-seal{opacity:0;transition-delay:0s}
+.love-envelope-note-space{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease;position:relative;z-index:1;margin-bottom:-1px;min-width:0}
+.love-envelope.is-open .love-envelope-note-space{grid-template-rows:1fr;transition-delay:.24s}
+.love-envelope-note-clip{min-height:0;overflow:hidden;display:block;padding:0 6%;}
+.love-envelope-note{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;background:#fffbef;border:1px solid #d5c3a3;border-radius:4px 4px 0 0;color:#4b615b;font:italic clamp(14px,2.7vw,18px)/1.5 var(--keepsake-serif);padding:13px 9px 15px;white-space:pre-wrap;transform:translateY(45%);opacity:0;transition:transform .32s ease,opacity .2s ease;box-shadow:0 2px 4px #5c4c2d12}
+.love-envelope.is-open .love-envelope-note{transform:none;opacity:1;transition-delay:.24s}
+.love-note-heart,.love-note-sign{color:var(--keepsake-rose-ink);font:italic 17px var(--keepsake-script)}
+.love-envelope-label{display:block;padding:9px 1px 0;min-height:2.6em}
+@media(max-width:360px){.love-envelope-grid{gap:18px 9px}.love-envelope-note{padding:10px 5px}.love-envelope-seal{width:23px;height:23px;font-size:16px}}
+/* Scene 9: scoped styles, no edits to earlier scenes. */
+.scene.final-proposal{background-color:var(--keepsake-cream);background-image:var(--grain),var(--keepsake-gingham);background-size:130px 130px,64px 64px,64px 64px;color:var(--keepsake-teal);padding:clamp(22px,5vh,50px) 16px 36px;overflow:hidden;min-height:calc(100svh - 130px);justify-content:center}
+.final-composition{width:min(100%,610px);position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.4vh,22px);padding:clamp(28px,5vw,48px) clamp(18px,5vw,44px);background:#fff9eac9;border:1px solid #b7c9b8;border-radius:18px;box-shadow:0 10px 30px #76634315}
+.final-blossoms{position:absolute;width:clamp(64px,15vw,110px);height:auto;top:-8px;z-index:-1;pointer-events:none;opacity:.85}
+.final-blossoms-left{left:-10px;transform:rotate(-9deg)}.final-blossoms-right{right:-10px;transform:scaleX(-1) rotate(-9deg)}
+.final-small-heart{font:38px Georgia,serif;color:var(--keepsake-rose-ink);line-height:1}
+.final-line{font:italic clamp(17px,4vw,22px)/1.55 var(--keepsake-serif);max-width:420px;animation:final-appear .65s both}
+.final-line-one{animation-delay:.25s}.final-line-two{animation-delay:1s}
+.final-address{font:italic clamp(26px,6vw,36px)/1.2 var(--keepsake-script);color:var(--keepsake-rose-ink);animation:final-appear .65s 1.8s both}
+.final-proposal h1{font:400 italic clamp(32px,7.8vw,56px)/1.16 var(--keepsake-script);letter-spacing:-.025em;color:var(--keepsake-rose-ink);animation:final-appear .7s 2.2s both;max-width:480px}
+.final-choices{width:min(100%,360px);display:grid;gap:9px;animation:final-appear .55s 2.8s both}
+.final-choices button{min-height:48px;border:1px solid #88b9bc;border-radius:24px;background:#fffaf0;color:#226b70;padding:10px 14px;font:italic 18px/1.35 var(--keepsake-serif);transition:background .2s,box-shadow .2s}
+.final-choices button[aria-pressed=true]{background:#c3ded8;box-shadow:inset 0 0 0 1px #609b9b}
+.final-confirm-area{display:grid;justify-items:center;gap:6px;width:100%;animation:final-appear .5s 3.1s both}
+.final-confirm{background:#226b70;color:#fff9e8;min-height:48px;padding:11px 23px;border:1px solid #226b70;border-radius:26px;font:italic 18px var(--keepsake-serif)}
+.final-confirm:disabled{opacity:.38}
+.final-cheeky{font:italic 13px/1.4 var(--keepsake-serif);color:var(--keepsake-rose-ink)}
+.final-heart-bee{display:block;width:min(100%,260px);height:auto;overflow:visible;margin:-5px auto -8px}
+.final-trail-draw{animation:final-heart-draw 2.35s linear forwards}
+@keyframes final-heart-draw{to{stroke-dashoffset:-1}}
+.final-accepted .final-bloom{animation:final-bloom .65s ease both;transform-box:fill-box;transform-origin:center}
+@keyframes final-bloom{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
+.final-accepted h1.final-official{font-size:clamp(41px,10vw,72px);animation-delay:1.15s}
+.final-stuck,.final-promise,.final-love{font:italic clamp(19px,4.5vw,27px)/1.4 var(--keepsake-serif);animation:final-appear .65s both}
+.final-stuck{animation-delay:1.8s}.final-promise{color:var(--keepsake-rose-ink);animation-delay:2.5s}.final-love{font-size:17px;animation-delay:3s}.final-love span{display:block;font:italic clamp(32px,7vw,46px)/1.2 var(--keepsake-script);color:var(--keepsake-rose-ink)}
+.final-footnote{border-top:1px dashed #cbb68d;max-width:390px;padding-top:14px;display:grid;gap:6px;color:var(--keepsake-rose-ink);animation:final-appear .8s 3.9s both}
+.final-footnote p{font:italic clamp(13px,3.4vw,15px)/1.55 var(--keepsake-serif)}.final-footnote p:first-child{font-weight:600}
+.final-replay{border:0;background:none;color:var(--keepsake-teal);font:italic 13px var(--keepsake-serif);text-decoration:underline;text-underline-offset:4px;animation:final-appear .6s 4.5s both}
+.final-confetti{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden}
+.final-confetti span{position:absolute;top:-30px;left:var(--x);width:9px;height:15px;border-radius:3px 8px;background:var(--color);opacity:0;animation:final-fall 2.5s var(--delay) ease-in forwards;transform:rotate(var(--rotation))}
+.final-confetti .final-gold-heart{background:none;color:#c59b37;font-size:18px;width:auto;height:auto}
+@keyframes final-fall{0%{opacity:0;transform:translate(0,-20px) rotate(var(--rotation))}10%,75%{opacity:.85}100%{opacity:0;transform:translate(var(--dx),100vh) rotate(360deg)}}
+@keyframes final-appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.final-still *{animation:none!important;transition:none!important}.final-still .final-trail-draw{display:none}
+@media(prefers-reduced-motion:reduce){.love-envelope *,.final-proposal *{animation:none!important;transition:none!important}.final-trail-draw{display:none}}

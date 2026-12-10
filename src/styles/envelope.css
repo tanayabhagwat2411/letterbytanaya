@@ -1,0 +1,80 @@
+/* V2 Scene 2. Scoped to the envelope; later V1 scenes retain their styles. */
+.experience.keepsake-envelope-experience{background:var(--keepsake-cream);color:var(--keepsake-teal)}
+.scene.keepsake-envelope-scene{min-height:100svh;min-height:100dvh;width:100%;gap:0;padding:max(28px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background-color:var(--keepsake-cream);background-image:var(--grain),radial-gradient(ellipse at 50% 42%,#fff8e8 0%,#fff1d7 68%,#f3e3c3 100%);overflow:hidden;}
+.keepsake-envelope-composition{width:min(100%,570px);display:flex;flex-direction:column;align-items:center;gap:clamp(16px,3.5vh,34px);animation:keepsake-envelope-in 1.15s .15s var(--ease) both;}
+.keepsake-envelope{width:100%;aspect-ratio:600/380;position:relative;perspective:1200px;isolation:isolate;}
+.keepsake-envelope-art,.gingham-ribbon-art{width:100%;height:100%;display:block;overflow:visible;}
+.keepsake-envelope-art{position:absolute;inset:0;}
+
+.keepsake-flap,.keepsake-flap-interior{transform-box:view-box;transform-origin:50% 8.16%;}
+.keepsake-flap-interior{transform:scaleY(0);}
+.keepsake-envelope.opening .keepsake-flap{animation:flap-fold-away .44s .76s ease-in both;}
+.keepsake-envelope.opening .keepsake-flap-interior{animation:flap-lining-lift .58s 1.20s cubic-bezier(.16,.8,.24,1) both;}
+.gingham-ribbon-visual{position:absolute;inset:0;z-index:4;pointer-events:none;}
+.gingham-ribbon-art{pointer-events:none;}
+.gingham-ribbon-button{position:absolute;left:29%;top:33%;width:42%;height:55%;border:0;background:transparent;padding:0;min-height:0;z-index:5;touch-action:none;opacity:1!important;cursor:grab;-webkit-tap-highlight-color:transparent;}
+.gingham-ribbon-button:active{cursor:grabbing;}
+.gingham-ribbon-button:focus-visible{outline:2px dashed var(--keepsake-teal);outline-offset:4px;border-radius:9px;}
+.ribbon-footnote{font-family:var(--keepsake-script);font-style:italic;font-size:clamp(21px,5.6vw,29px);color:var(--keepsake-teal);line-height:1.4;transition:opacity .35s;animation:keepsake-reveal .7s 1s both;}
+.ribbon-footnote-hidden{opacity:0!important;visibility:hidden;}
+.keepsake-envelope .wax-seal{top:55%;width:clamp(48px,13vw,75px);transform:translate(-50%,-50%);background:transparent;box-shadow:none;overflow:visible;border-radius:48%;padding:0;animation:keepsake-seal-reveal .38s ease-out both;}
+.keepsake-envelope .wax-seal:after{display:none;}
+.keepsake-envelope .wax-seal:focus-visible{outline:2px dashed var(--keepsake-teal);outline-offset:5px;}
+.seal-face{position:absolute;inset:0;display:grid;place-items:center;border-radius:47% 43% 48% 45% / 43% 52% 44% 54%;background:radial-gradient(ellipse at 32% 23%,#c5ded7 0%,#89b8ba 34%,#5b969c 68%,#35666d 100%);box-shadow:0 4px 8px #3e686147,inset 0 2px 4px #d2e5df,inset 0 -4px 4px #376b72;}
+.keepsake-envelope .seal-ring{border-color:#d0e7df;box-shadow:inset 0 0 4px #3f7578;width:76%;}
+.keepsake-envelope .seal-monogram,.seal-copy{color:#fff4dc;text-shadow:0 -1px #447b82;font-size:clamp(25px,7vw,39px);line-height:1;font-family:var(--keepsake-display);font-style:italic;}
+.keepsake-envelope .wax-seal:not(:disabled):hover .seal-face{filter:brightness(1.06);}
+.keepsake-envelope .wax-seal.cracking{animation:none;transform:translate(-50%,-50%);}
+.cracking .seal-face-whole{animation:seal-whole-hide 0s .29s forwards;}
+.seal-face-left{clip-path:polygon(0 0,50% 0,43% 24%,55% 42%,43% 56%,57% 76%,49% 100%,0 100%);animation:seal-split-left .58s .29s both;}
+.seal-face-right{clip-path:polygon(50% 0,100% 0,100% 100%,49% 100%,57% 76%,43% 56%,55% 42%,43% 24%);animation:seal-split-right .58s .29s both;}
+.keepsake-envelope .cracking .seal-crack{width:100%;height:100%;opacity:0;animation:seal-fracture .29s both;pointer-events:none;}
+@keyframes keepsake-envelope-in{from{opacity:0;transform:translateY(24px) scale(.975)}to{opacity:1;transform:none}}
+@keyframes keepsake-seal-reveal{from{opacity:0;transform:translate(-50%,-50%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes seal-whole-hide{to{visibility:hidden}}
+@keyframes seal-fracture{0%{opacity:0}20%,93%{opacity:1}100%{opacity:0}}
+@keyframes seal-split-left{0%{opacity:1;transform:none}45%{opacity:1;transform:translate(-13%,15%) rotate(-14deg)}100%{opacity:0;transform:translate(-42%,65%) rotate(-32deg)}}
+@keyframes seal-split-right{0%{opacity:1;transform:none}45%{opacity:1;transform:translate(13%,16%) rotate(14deg)}100%{opacity:0;transform:translate(42%,65%) rotate(32deg)}}
+@keyframes flap-fold-away{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+@keyframes flap-lining-lift{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media(max-width:360px){.scene.keepsake-envelope-scene{padding-inline:12px}.ribbon-footnote{font-size:21px}}
+@media(max-height:520px) and (orientation:landscape){.keepsake-envelope-composition{width:min(100%,440px);gap:8px}.ribbon-footnote{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.keepsake-envelope-composition,.ribbon-footnote,.keepsake-envelope .wax-seal{animation:none!important}.keepsake-envelope.opening .keepsake-flap{transform:scaleY(0);animation:none}.keepsake-envelope.opening .keepsake-flap-interior{transform:scaleY(1);animation:none}.keepsake-envelope.opening .wax-seal{opacity:0}}
+/* Scene 4 update: seal remains visible behind the ribbon; it is disabled until untying is done. */
+.keepsake-envelope .wax-seal:not(.cracking){animation:none;opacity:1;}
+/* Prevent the outgoing fabric from blocking the seal or other controls. */
+.gingham-ribbon-button{top:25%;height:60%;}
+.extracting-scene .keepsake-envelope-composition{animation:none;}
+.extracting-scene .keepsake-flap{animation:none!important;transform:scaleY(0);}
+.extracting-scene .keepsake-flap-interior{animation:none!important;transform:scaleY(1);}
+.extracting-scene .envelope-letter-insert{animation:extract-letter 1.45s cubic-bezier(.33,.05,.22,1) both;}
+.extracting-scene .keepsake-envelope{animation:envelope-extraction-away .7s 1.3s ease both;}
+@keyframes extract-letter{from{transform:translateY(0)}to{transform:translateY(-256px)}}
+@keyframes envelope-extraction-away{from{opacity:1}to{opacity:0}}
+/* The folded sheet takes over from the extracted insert, and opens into the blank original artwork. */
+.letter-extraction{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:6;overflow:hidden;}
+.paper-unfold-stage{width:min(80vw,440px,60svh);aspect-ratio:1024/1447;position:relative;perspective:1200px;opacity:0;animation:paper-takeover 1.7s 1.35s var(--ease) both;}
+.paper-focus{width:100%;height:100%;animation:paper-soft-focus 4.5s 3.2s ease-in-out both;}
+.paper-unfold-sheet{position:relative;width:100%;height:100%;filter:drop-shadow(0 12px 15px #76634335);transform-style:preserve-3d;}
+.paper-panel{position:absolute;left:0;width:100%;height:33.334%;background-size:100% 300%;background-repeat:no-repeat;backface-visibility:hidden;}
+.paper-panel-top{top:0;background-position:center top;}
+.paper-panel-middle{top:33.333%;background-position:center center;transform-origin:top;animation:paper-unfold-middle 1s 1.95s var(--ease) both;}
+.paper-panel-bottom{top:66.666%;background-position:center bottom;transform-origin:top;animation:paper-unfold-bottom .8s 2.45s var(--ease) both;}
+.paper-interlude{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;color:var(--keepsake-rose-ink);opacity:0;animation:interlude-in-out 3.65s 3.65s ease both;}
+.paper-interlude p{font-family:var(--keepsake-script);font-style:italic;font-size:clamp(28px,7vw,46px);line-height:1.35;letter-spacing:-.035em;}
+.interlude-heart{font-size:30px;color:var(--keepsake-rose);}
+.interlude-xx{font:italic 20px var(--keepsake-script);color:var(--keepsake-teal);}
+@keyframes paper-takeover{0%{opacity:0;transform:translateY(-4%) scale(.94)}22%{opacity:1;transform:translateY(-4%) scale(.94)}100%{opacity:1;transform:none}}
+@keyframes paper-unfold-middle{0%{opacity:0;transform:rotateX(-96deg)}25%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes paper-unfold-bottom{0%{opacity:0;transform:rotateX(-98deg)}25%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes paper-soft-focus{0%{filter:none;opacity:1}13%,83%{filter:blur(5px);opacity:.49}100%{filter:none;opacity:1}}
+@keyframes interlude-in-out{0%{opacity:0;transform:translateY(6px)}17%,78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.extracting-scene .keepsake-envelope-composition{visibility:hidden}.paper-unfold-stage{opacity:1}.paper-focus{opacity:.5;filter:none}.paper-interlude{opacity:1}.paper-panel{opacity:1;transform:none}}
+/* The wrap sits above the seal, so its monogram is readable from the beginning. */
+.gingham-ribbon-button{top:11%;height:54%;}
+.insert-frame-art{visibility:hidden;}
+.extracting-scene .insert-frame-art{visibility:visible;}
+/* Match the first panel to the folded insert during the handoff. */
+.extracting-scene .envelope-letter-insert>rect{height:207px;}
+.paper-unfold-stage{transform-origin:center top;}
+@keyframes paper-takeover{0%{opacity:0;transform:translateY(-12%) scale(.84)}22%{opacity:1;transform:translateY(-12%) scale(.84)}100%{opacity:1;transform:none}}
