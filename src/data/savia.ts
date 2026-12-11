@@ -24,6 +24,6 @@ const recipient: Recipient = {
   "proposal": "Will you be my bridesmaid?",
   "thankYou": "Be my bridesmaid, not only today, but always.",
   "letterImage": "media/savia/letter-full.webp",
-  "preview": true
+  "preview": false
 }
 export default recipient
